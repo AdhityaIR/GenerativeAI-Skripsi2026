@@ -1,0 +1,17 @@
+1. prompts.py
+   create_question_prompt() menyusun teks prompt rule-based
+   (berisi: Bloom level, kata kerja operasional, materi, aturan)
+        ↓
+2. questions.py
+   generate_single_question() memanggil:
+   prompt = create_question_prompt(...)
+   question_text = await qwen_client.generate_question(prompt)
+        ↓
+3. client.py
+   generate_question(prompt) mengirim prompt ke API Qwen
+   via HTTP POST dengan payload
+        ↓
+4. Qwen3 (cloud)
+   Membaca prompt → menghasilkan teks soal
+        ↓
+5. Response kembali ke client.py → questions.py → frontend
